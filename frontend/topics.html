@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Topics | Auto Research Assistant</title>
+    <link rel="stylesheet" href="assets/styles.css?v=20260517-groq-diagnostics-1" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.umd.min.js" defer></script>
+    <script src="assets/app.js?v=20260517-groq-diagnostics-1" defer></script>
+  </head>
+  <body data-page="topics">
+    <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="sparkles"></i></span><span><strong>Auto Research</strong><small>AI-powered insights</small></span></a>
+        <nav class="nav">
+          <a href="index.html"><i data-lucide="search"></i>Research</a>
+          <a class="active" href="topics.html"><i data-lucide="library"></i>Topics</a>
+          <a href="insights.html"><i data-lucide="bar-chart-3"></i>Insights</a>
+          <a href="chat.html"><i data-lucide="messages-square"></i>Chat</a>
+        </nav>
+        <div class="sidebar-footer">
+          <label class="api-field"><span>Backend URL</span><input id="api-base" type="url" value="http://127.0.0.1:8005" /></label>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Saved research spaces</p>
+            <h1>Browse topics and inspect the 15-paper evidence set.</h1>
+          </div>
+          <button class="secondary-button" id="refresh-topics" type="button"><i data-lucide="refresh-cw"></i>Refresh</button>
+        </header>
+        <section class="split-view motion-item">
+          <div class="list-panel">
+            <div class="section-title"><i data-lucide="orbit"></i><h2>Topics</h2></div>
+            <div id="topics-list" class="topic-list"></div>
+          </div>
+          <div class="detail-panel">
+            <div class="section-title"><i data-lucide="files"></i><h2>Papers</h2></div>
+            <div id="papers-list" class="paper-list empty-state">Select a topic to view papers.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data, generated indexes, and local databases
+backend/data/
+data/topics/
+*.db
+*.sqlite
+*.sqlite3
+*.index
+*.chunks.json
+
+# Logs
+*.log
+*.err
+*.out
+backend/server.log
+backend/server.err
+backend/data/*.log
+
+# OS/editor/temp files
+.DS_Store
+Thumbs.db
+~$*
+~WRL*.tmp
+*.tmp
+
+# Dependency folders
+node_modules/
+

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto Research Assistant</title>
+    <link rel="stylesheet" href="assets/styles.css?v=20260517-groq-diagnostics-1" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.umd.min.js" defer></script>
+    <script src="assets/app.js?v=20260517-groq-diagnostics-1" defer></script>
+  </head>
+  <body data-page="research">
+    <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="sparkles"></i></span><span><strong>Auto Research</strong><small>AI-powered insights</small></span></a>
+        <nav class="nav">
+          <a class="active" href="index.html"><i data-lucide="search"></i>Research</a>
+          <a href="topics.html"><i data-lucide="library"></i>Topics</a>
+          <a href="insights.html"><i data-lucide="bar-chart-3"></i>Insights</a>
+          <a href="chat.html"><i data-lucide="messages-square"></i>Chat</a>
+        </nav>
+        <div class="sidebar-footer">
+          <label class="api-field"><span>Backend URL</span><input id="api-base" type="url" value="http://127.0.0.1:8005" /></label>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Accelerating research with AI-powered insights</p>
+            <h1>Auto Research Assistant</h1>
+          </div>
+          <div id="api-status" class="status-pill"><i data-lucide="wifi"></i>Checking API</div>
+        </header>
+
+        <section class="hero-grid motion-item">
+          <form id="research-form" class="research-panel">
+            <div class="section-title"><i data-lucide="scan-search"></i><h2>Start research</h2></div>
+            <label>
+              <span>Research topic</span>
+              <input id="topic-input" type="search" placeholder="Artificial Intelligence in Healthcare" required />
+            </label>
+            <label>
+              <span>Paper limit</span>
+              <input id="max-papers" type="number" min="1" max="15" value="15" />
+            </label>
+            <label>
+              <span>Understanding level</span>
+              <select id="detail-level">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+              <small id="detail-level-help" class="field-help"></small>
+            </label>
+            <button class="primary-button" type="submit"><i data-lucide="sparkles"></i>Generate report</button>
+          </form>
+
+          <div class="feature-board">
+            <article>
+              <i data-lucide="library-big"></i>
+              <h3>Paper discovery</h3>
+              <p>Fetch up to 15 research papers from Serper, Tavily, and optional academic providers.</p>
+            </article>
+            <article>
+              <i data-lucide="brain-circuit"></i>
+              <h3>AI synthesis</h3>
+              <p>Summarize descriptions, extract key insights, and generate a structured research report.</p>
+            </article>
+            <article>
+              <i data-lucide="database-zap"></i>
+              <h3>Saved evidence</h3>
+              <p>Store topic-wise metadata, embeddings, FAISS indexes, and research conversation memory.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="research-result" class="result-panel motion-item" hidden>
+          <div class="section-title report-title">
+            <div><i data-lucide="file-text"></i><h2>Research report</h2></div>
+            <button class="secondary-button report-export-button" id="pdf-export" type="button" hidden><i data-lucide="download"></i>Export PDF</button>
+          </div>
+          <div id="report-content" class="paper-list"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

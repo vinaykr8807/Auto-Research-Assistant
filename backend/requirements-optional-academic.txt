@@ -1,0 +1,8 @@
+# Optional academic provider integrations.
+# On Windows, findpapers may require Microsoft C++ Build Tools because it
+# depends on edlib. The core app runs without these packages.
+scholarly>=1.7.11
+findpapers>=0.3.0
+litstudy>=1.0.6
+PyPaperBot>=1.4.1
+pybliometrics>=4.0.0

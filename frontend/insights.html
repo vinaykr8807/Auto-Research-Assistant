@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insights | Auto Research Assistant</title>
+    <link rel="stylesheet" href="assets/styles.css?v=20260517-groq-diagnostics-1" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.umd.min.js" defer></script>
+    <script src="assets/app.js?v=20260517-groq-diagnostics-1" defer></script>
+  </head>
+  <body data-page="insights">
+    <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="sparkles"></i></span><span><strong>Auto Research</strong><small>AI-powered insights</small></span></a>
+        <nav class="nav">
+          <a href="index.html"><i data-lucide="search"></i>Research</a>
+          <a href="topics.html"><i data-lucide="library"></i>Topics</a>
+          <a class="active" href="insights.html"><i data-lucide="bar-chart-3"></i>Insights</a>
+          <a href="chat.html"><i data-lucide="messages-square"></i>Chat</a>
+        </nav>
+        <div class="sidebar-footer">
+          <label class="api-field"><span>Backend URL</span><input id="api-base" type="url" value="http://127.0.0.1:8005" /></label>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Topic intelligence dashboard</p>
+            <h1>Inspect evidence themes, publication years, and synthesis depth.</h1>
+          </div>
+          <div class="insights-toolbar">
+            <select id="insights-topic-select" class="topic-select" aria-label="Select topic"></select>
+            <button class="secondary-button" id="refresh-insights" type="button"><i data-lucide="refresh-cw"></i>Refresh</button>
+          </div>
+        </header>
+        <section class="result-panel topic-insights-panel motion-item">
+          <div class="section-title"><i data-lucide="bar-chart-3"></i><h2>Topic insights</h2></div>
+          <div id="insights-content" class="paper-list empty-state">Select a topic to view chart intelligence.</div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

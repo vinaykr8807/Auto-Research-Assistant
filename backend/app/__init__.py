@@ -1,0 +1,1 @@
+"""Auto Research Assistant backend."""
